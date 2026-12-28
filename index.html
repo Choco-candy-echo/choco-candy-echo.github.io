@@ -89,6 +89,14 @@ dialog{overflow-x:hidden;overflow-y:auto}
 .puff.a{width:24px;height:24px;left:12px;animation-delay:1.5s}.puff.b{width:13px;height:13px;left:-4px;animation-delay:1.2s}
 @keyframes puff{from{opacity:0;transform:translateY(60px) scale(.2)}}
 .stage{height:230px}
+
+.inner{opacity:0;animation:shown 0s .55s forwards}@keyframes shown{to{opacity:1}}
+/* closed and big first, then opens, then steps down for the story */
+.whole{position:absolute;inset:0;z-index:3;animation:gone 0s .55s forwards}@keyframes gone{to{visibility:hidden}}
+dialog .whole img{display:block;max-height:220px;max-width:240px}
+.stage{z-index:2;animation:stepdown 1s 1.55s cubic-bezier(.45,0,.25,1) both}
+@keyframes stepdown{from{transform:translateY(-105px) scale(1.25)}to{transform:translateY(0) scale(.82)}}
+.tale{animation-delay:2.15s}.cloud{animation-delay:4.35s}.puff.a{animation-delay:2.5s}.puff.b{animation-delay:2.2s}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body><div class="wrap">
@@ -122,7 +130,7 @@ return '<span class="deco" aria-hidden="true">'+spots.map(([x,y],i)=>`<i class="
 function burst(st,k){const h=HUE[k];for(let i=0;i<34;i++){const e=document.createElement('i');e.className='bit '+k;const a=Math.random()*6.283,r=70+Math.random()*110;
 e.style.cssText=`--h:${h[i%h.length]};--x:${Math.cos(a)*r}px;--y:${k=='k-power'?-60-Math.random()*170:Math.sin(a)*r}px;--r:${Math.random()*540-270}deg;animation-delay:${.55+Math.random()*(k=='k-power'?.7:.15)}s`;st.appendChild(e)}}
 function reveal(p){const k=K[p.c],img=`<img src="${p.s}" alt="">`;
-open(`<div class="tale"><div class="cloud"><h3 dir="ltr">${p.n}</h3><p>${p.t}</p></div></div><i class="puff a"></i><i class="puff b"></i><div class="stage ${k}"><div class="shake"><div class="pack">${k=='k-choco'?'<i class="inner"></i>':''}<span class="half bot">${img}</span><span class="half top">${img}</span></div></div><i class="flash"></i></div>`);
+open(`<div class="tale"><div class="cloud"><h3 dir="ltr">${p.n}</h3><p>${p.t}</p></div></div><i class="puff a"></i><i class="puff b"></i><div class="stage ${k}"><div class="shake"><div class="pack">${k=='k-choco'?'<i class="inner"></i>':''}<span class="half bot">${img}</span><span class="half top">${img}</span><span class="whole">${img}</span></div></div><i class="flash"></i></div>`);
 burst($('dlg').querySelector('.stage'),k)}
 function chips(){$('chips').innerHTML=['الكل','شوكولاتة','مشروبات طاقة','كاندي','وصل حديثًا'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join('')}
 function draw(){$('box').innerHTML=[0,1,2,3,4].map(j=>`<button data-r="${j}" aria-label="خانة ${j+1}">${j<box.length?`<img src="${P[box[j]].s}" alt="${P[box[j]].n}">`:''}</button>`).join('');$('st').textContent=box.length==5?'البوكس اكتمل':`فاضل ${5-box.length}`}
