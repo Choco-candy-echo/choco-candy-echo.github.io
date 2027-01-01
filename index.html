@@ -148,7 +148,7 @@ const origin=p=>p.o?`<span class="org">${p.o}</span>`:'';
 const price=p=>p.pr?`<p><b>${p.pr} جنيه</b></p>`:'';
 let cat='الكل',box=[],cart={},boxes=[];
 try{const v=JSON.parse(localStorage.getItem('cc-cart'))||{};cart=v.cart||{};boxes=Array.isArray(v.boxes)?v.boxes:[]}catch(e){}
-const WA='https://wa.me/201061636106';$('wa').href=WA;
+const WA='https://wa.me/201035543068';$('wa').href=WA;
 const find=id=>P.find(p=>p.id==id&&!p.off);
 const plain=v=>v.replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(c));
 const lines=()=>Object.entries(cart).map(([id,q])=>[find(id),q]).filter(([p,q])=>p&&q>0);
